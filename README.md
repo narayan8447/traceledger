@@ -1,15 +1,15 @@
-# CipherSAR
+# TraceLedger
 
 > An adaptive, explainable AML investigation agent for financial institutions.
 
-CipherSAR turns a compliance analyst's natural-language question into a query-specific investigation plan. It selects only the tools needed for that request, detects suspicious activity with a hybrid rule/statistical ensemble, and returns defensible evidence, risk, confidence, and an escalation recommendation.
+TraceLedger turns a compliance analyst's natural-language question into a query-specific investigation plan. It selects only the tools needed for that request, detects suspicious activity with a hybrid rule/statistical ensemble, and returns defensible evidence, risk, confidence, and an escalation recommendation.
 
-The interface is presented as a bank-neutral internal Financial Crime Compliance workspace. CipherSAR is decision-support software: every escalation requires human review.
+The interface is presented as a bank-neutral internal Financial Crime Compliance workspace. TraceLedger is decision-support software: every escalation requires human review.
 
 ## Live deployment
 
-- **Frontend:** https://ciphersar.vercel.app
-- **Backend health:** https://ciphersar-api.onrender.com/api/health
+- **Frontend:** https://traceledger.vercel.app
+- **Backend health:** https://traceledger-api.onrender.com/api/health
 - **Backend platform:** Render free web service in Singapore
 - **Frontend platform:** Vercel production deployment
 
@@ -17,23 +17,23 @@ The frontend receives `VITE_API_BASE_URL` at build time and communicates with th
 
 ## Product walkthrough
 
-These reviewer-facing surfaces show how CipherSAR moves from a natural-language compliance question to explainable, human-governed decision support. The screens use the deterministic demonstration dataset, so judges can reproduce the same investigation flow locally or through the live deployment.
+These reviewer-facing surfaces show how TraceLedger moves from a natural-language compliance question to explainable, human-governed decision support. The screens use the deterministic demonstration dataset, so judges can reproduce the same investigation flow locally or through the live deployment.
 
 ### Query-aware command center
 
-![CipherSAR command center showing the adaptive investigation agent and agent-readiness panel](docs/screenshots/command-center.png)
+![TraceLedger command center showing the adaptive investigation agent and agent-readiness panel](docs/screenshots/command-center.png)
 
-The command center is the starting point for every investigation. An analyst describes the activity to examine in plain language, and CipherSAR extracts the intent, filters, entity, and AML pattern before selecting only the necessary analytical tools. The readiness panel exposes the available toolset, active model registry, and mandatory human-escalation gate instead of hiding the agent's operating state.
+The command center is the starting point for every investigation. An analyst describes the activity to examine in plain language, and TraceLedger extracts the intent, filters, entity, and AML pattern before selecting only the necessary analytical tools. The readiness panel exposes the available toolset, active model registry, and mandatory human-escalation gate instead of hiding the agent's operating state.
 
 ### AI Report Studio
 
-![CipherSAR AI Report Studio showing a case narrative and downloadable reviewer dossier](docs/screenshots/ai-report-studio.png)
+![TraceLedger AI Report Studio showing a case narrative and downloadable reviewer dossier](docs/screenshots/ai-report-studio.png)
 
 Report Studio converts a completed investigation into an executive summary, case narrative, or SAR review brief. Every draft remains linked to its source investigation and evidence, identifies whether Gemini or the deterministic local fallback produced the narrative, and requires reviewer confirmation before PDF export. The report is decision support for a compliance professional—not an automatically filed regulatory report.
 
 ### Policy settings and human approval
 
-![CipherSAR policy settings showing configurable risk bands and escalation controls](docs/screenshots/policy-settings.png)
+![TraceLedger policy settings showing configurable risk bands and escalation controls](docs/screenshots/policy-settings.png)
 
 The policy workspace lets an authorized reviewer calibrate medium- and high-risk bands, analyst-review thresholds, report thresholds, and minimum report confidence. Applied values affect subsequent backend investigations rather than acting as decorative controls. Reset and apply actions are explicit, while the permanent human-approval notice makes clear that configuration can change recommendations but cannot autonomously file a SAR/STR or close a case.
 
@@ -55,7 +55,7 @@ The sidebar modules are fully functional:
 
 Traditional AML systems often create large alert volumes through static rules. Investigators then spend time dismissing false positives while sophisticated structuring, smurfing, layering, velocity, and rapid cash-out behavior can cross multiple rules or channels.
 
-CipherSAR addresses that problem with:
+TraceLedger addresses that problem with:
 
 - natural-language intent, entity, threshold, date, geography, segment, and transaction-type extraction;
 - a dynamic planner that skips irrelevant work instead of running a fixed pipeline;
@@ -67,7 +67,7 @@ CipherSAR addresses that problem with:
 
 ## Adaptive behavior
 
-| Query | Plan chosen by CipherSAR |
+| Query | Plan chosen by TraceLedger |
 | --- | --- |
 | `Find structuring patterns in the last 30 days` | Filter by date, build structuring-only features, run the structuring detector, score, explain, recommend. Full EDA and unrelated velocity tools are skipped. |
 | `Which customers made 10+ transactions under ₹10,000?` | Apply amount filters and direct aggregation. No ML/anomaly detector is invoked. |
@@ -78,7 +78,7 @@ Every API response contains `decisionSummary`, `parsedQuery`, `plan.steps`, `pla
 
 ## Requirement coverage
 
-| Required capability | CipherSAR implementation |
+| Required capability | TraceLedger implementation |
 | --- | --- |
 | Intent, filters, entity, and AML pattern extraction | `parseQuery` extracts date ranges, relative dates, segment, country, transaction type, amount thresholds, customer IDs, and six AML pattern families. |
 | Dynamic execution planning | `buildExecutionPlan` selects and orders only relevant tools and records why unused tools were skipped. |
@@ -91,11 +91,11 @@ Every API response contains `decisionSummary`, `parsedQuery`, `plan.steps`, `pla
 | Escalation recommendation | Configurable policy maps evidence to `monitor`, `review`, or `report`; human approval always remains mandatory. |
 | Judge-inspectable structured output | `decisionSummary`, parsed filters, selected/skipped tools, scope reduction, top transactions, findings, charts, metrics, safeguards, and the full tool trace are returned or displayed. |
 
-The investigation agent does not require Gemini or another hosted LLM to function. Deterministic orchestration keeps detection reproducible, explainable, and available offline. Gemini is used only as an optional server-side writing layer in Report Studio; without a key, CipherSAR creates a deterministic local report draft. Gemini never controls detection, scoring, or escalation.
+The investigation agent does not require Gemini or another hosted LLM to function. Deterministic orchestration keeps detection reproducible, explainable, and available offline. Gemini is used only as an optional server-side writing layer in Report Studio; without a key, TraceLedger creates a deterministic local report draft. Gemini never controls detection, scoring, or escalation.
 
 ## Detection approach
 
-CipherSAR uses a hybrid approach. Targeted rules remain the best tool for explicit typology or threshold questions, while broad investigations can invoke a trained account-risk model alongside robust population statistics.
+TraceLedger uses a hybrid approach. Targeted rules remain the best tool for explicit typology or threshold questions, while broad investigations can invoke a trained account-risk model alongside robust population statistics.
 
 1. **Rules** identify known AML typologies:
    - structuring near a reporting threshold;
@@ -150,7 +150,7 @@ docker/      Production container definitions
 
 The repository uses two synthetic data sources. The **IBM AMLSim Example Dataset** trains the supervised model with 10,000 labelled accounts, 1,323,234 transfer transactions, and 1,719 suspicious alerts across `fan_in` and `cycle` patterns. The Kaggle slug is `anshankul/ibm-amlsim-example-dataset`, licensed under Apache 2.0.
 
-The live judge experience uses a deterministic CipherSAR retail-banking generator with:
+The live judge experience uses a deterministic TraceLedger retail-banking generator with:
 
 - 35 customers across retail and business segments;
 - normal card, ACH, and wire activity;

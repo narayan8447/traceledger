@@ -2,7 +2,7 @@
 
 ## Model
 
-- ID: `traceledger-ibm-amlsim-random-forest-v1` (artifact `modelId`: `ciphersar-ibm-amlsim-random-forest-v1` until re-trained with `ml/train.py`)
+- ID: `traceledger-ibm-amlsim-random-forest-v1` (artifact `modelId` in `apps/api/src/ml/aml-account-risk-v1.json`)
 - Type: balanced random forest
 - Role: advisory decision support
 - Runtime: portable JSON evaluated by the TypeScript API
