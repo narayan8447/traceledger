@@ -1,61 +1,134 @@
 # TraceLedger
 
-> An adaptive, explainable AML investigation agent for financial institutions.
+**Adaptive, explainable AML investigation intelligence for financial-crime compliance teams.**
 
-> **Maintained by** [Narayan](https://github.com/narayan8447) ([@narayan8447](https://github.com/narayan8447)) — a fork of the MIT-licensed TraceLedger/CipherSAR project originally created by Devesh Singhal and Ankit Marik. See [NOTICE](NOTICE).
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)](https://expressjs.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-TraceLedger turns a compliance analyst's natural-language question into a query-specific investigation plan. It selects only the tools needed for that request, detects suspicious activity with a hybrid rule/statistical ensemble, and returns defensible evidence, risk, confidence, and an escalation recommendation.
+> **Maintained by** [Narayan](https://github.com/narayan8447) ([@narayan8447](https://github.com/narayan8447)) — a fork of the MIT-licensed TraceLedger/CipherSAR project originally created by Devesh Singhal and Ankit Marik. See [NOTICE](NOTICE) for full attribution.
 
-The interface is presented as a bank-neutral internal Financial Crime Compliance workspace. TraceLedger is decision-support software: every escalation requires human review.
+TraceLedger turns a compliance analyst's natural-language question into a **query-specific investigation plan**. It selects only the analytical tools needed for that request, detects suspicious activity with a hybrid rule / robust-statistics / trained-model ensemble, and returns defensible evidence, a calibrated 0–100 risk score, confidence, linked transactions, and an escalation recommendation.
 
-## Live deployment
+The interface is presented as a bank-neutral internal Financial Crime Compliance workspace. TraceLedger is **decision-support software**: every escalation requires human review. It never autonomously files a Suspicious Activity Report (SAR/STR) or closes a case.
 
-- **Frontend:** https://traceledger.vercel.app
-- **Backend health:** https://traceledger-api.onrender.com/api/health
-- **Backend platform:** Render free web service in Singapore
-- **Frontend platform:** Vercel production deployment
+- **Repository:** <https://github.com/narayan8447/traceledger>
+- **Frontend (local):** <http://localhost:5173>
+- **API (local):** <http://localhost:4000>
 
-The frontend receives `VITE_API_BASE_URL` at build time and communicates with the Render API over HTTPS. The free Render service can take up to approximately 50 seconds to wake after a period of inactivity.
+---
 
-## Product walkthrough
+## Table of contents
 
-These reviewer-facing surfaces show how TraceLedger moves from a natural-language compliance question to explainable, human-governed decision support. The screens use the deterministic demonstration dataset, so judges can reproduce the same investigation flow locally or through the live deployment.
+- [Screenshots](#screenshots)
+- [Why TraceLedger exists](#why-traceledger-exists)
+- [Adaptive behaviour](#adaptive-behaviour)
+- [Requirement coverage](#requirement-coverage)
+- [Architecture](#architecture)
+- [How an investigation runs](#how-an-investigation-runs)
+- [Detection approach](#detection-approach)
+- [Risk calibration and policy](#risk-calibration-and-policy)
+- [Dataset and model](#dataset-and-model)
+- [API](#api)
+- [AI Report Studio](#ai-report-studio)
+- [Tech stack](#tech-stack)
+- [Monorepo layout](#monorepo-layout)
+- [Local setup](#local-setup)
+- [Docker](#docker)
+- [Testing](#testing)
+- [Deployment notes](#deployment-notes)
+- [Governance and limitations](#governance-and-limitations)
+- [Data sources](#data-sources)
+- [Contributors and attribution](#contributors-and-attribution)
+- [License](#license)
 
-### Query-aware command center
+---
 
-![TraceLedger command center showing the adaptive investigation agent and agent-readiness panel](docs/screenshots/command-center.png)
+## Screenshots
 
-The command center is the starting point for every investigation. An analyst describes the activity to examine in plain language, and TraceLedger extracts the intent, filters, entity, and AML pattern before selecting only the necessary analytical tools. The readiness panel exposes the available toolset, active model registry, and mandatory human-escalation gate instead of hiding the agent's operating state.
+All screenshots are captured from the deterministic demo dataset against the running application.
+
+### Command center
+
+![TraceLedger command center showing the adaptive query bar, readiness panel, scope preview, and quick actions](docs/screenshots/command-center.png)
+
+The command center is the starting point for every investigation. An analyst describes the activity to examine in plain language, and TraceLedger extracts the intent, entity, filters, and AML pattern before selecting only the necessary analytical tools. The readiness panel exposes the available toolset, active model registry, and mandatory human-escalation gate instead of hiding the agent's operating state.
+
+### Investigation results, execution plan, and evidence
+
+![TraceLedger investigation results showing the execution plan, skipped tools, risk distribution, evidence timeline, and score waterfall](docs/screenshots/investigation-results.png)
+
+After the agent runs, the workspace shows:
+
+- the parsed intent and the exact query filters that were applied;
+- the selected tool chain, per-step duration, output summary, and every intentionally skipped tool with a reason;
+- scope reduction (for example, 345 → 193 transactions);
+- prioritised findings with risk score, level, pattern, activity, and recommended action;
+- a linked transaction timeline with the ₹10,000 reporting threshold;
+- the score contribution waterfall against the active policy bands;
+- one-click **Export evidence** and **Send to review**.
+
+### Investigations
+
+![TraceLedger investigations workspace listing completed agent runs with scope and findings](docs/screenshots/investigations.png)
+
+Every completed run is stored in the session workspace and can be reopened with its exact findings, parsed query, plan, and execution trace.
+
+### Review queue
+
+![TraceLedger review queue showing a human-gated finding with analyst notes and status transitions](docs/screenshots/review-queue.png)
+
+Findings move through `pending` → `in_review` → `resolved`. Analysts can attach notes, and every transition is written to the audit trail. The queue is a human decision gate, not an automatic filing mechanism.
+
+### Customers
+
+![TraceLedger customers ledger with search, population metrics, and single-entity investigation actions](docs/screenshots/customers.png)
+
+Search the active customer population, compare activity, and launch a single-entity investigation without re-typing a query.
+
+### Transactions
+
+![TraceLedger transaction explorer with filters, linked evidence, and customer pivots](docs/screenshots/transactions.png)
+
+Filter the active dataset by type, country, segment, and amount, inspect linked evidence, and pivot directly into the associated customer.
+
+### Datasets
+
+![TraceLedger datasets workspace with CSV import, coverage statistics, and demo reset](docs/screenshots/datasets.png)
+
+Import a schema-validated CSV, inspect coverage, and restore the deterministic demo dataset at any time.
 
 ### AI Report Studio
 
-![TraceLedger AI Report Studio showing a case narrative and downloadable reviewer dossier](docs/screenshots/ai-report-studio.png)
+![TraceLedger AI Report Studio showing a generated executive summary, source badge, limitations, and PDF export controls](docs/screenshots/report-studio.png)
 
-Report Studio converts a completed investigation into an executive summary, case narrative, or SAR review brief. Every draft remains linked to its source investigation and evidence, identifies whether Gemini or the deterministic local fallback produced the narrative, and requires reviewer confirmation before PDF export. The report is decision support for a compliance professional—not an automatically filed regulatory report.
+Report Studio converts a completed investigation into an executive summary, case narrative, or SAR review brief. Every draft stays linked to its source investigation and evidence, identifies whether Gemini or the deterministic local fallback produced the narrative, and requires reviewer confirmation before PDF export.
 
-### Policy settings and human approval
+### Model intelligence
 
-![TraceLedger policy settings showing configurable risk bands and escalation controls](docs/screenshots/policy-settings.png)
+![TraceLedger model intelligence showing holdout metrics, leading features, provenance, and the applicability gate](docs/screenshots/model-intelligence.png)
 
-The policy workspace lets an authorized reviewer calibrate medium- and high-risk bands, analyst-review thresholds, report thresholds, and minimum report confidence. Applied values affect subsequent backend investigations rather than acting as decorative controls. Reset and apply actions are explicit, while the permanent human-approval notice makes clear that configuration can change recommendations but cannot autonomously file a SAR/STR or close a case.
+The active model is a portable balanced random forest trained offline on the IBM AMLSim account labels. The screen exposes holdout metrics, leading features, training provenance, the decision threshold, and the wire-transfer applicability gate.
 
-## Operational workspace
+### Audit trail
 
-The sidebar modules are fully functional:
+![TraceLedger audit trail showing filterable investigation, review, dataset, policy, and system events](docs/screenshots/audit-trail.png)
 
-- **Command center** runs natural-language AML investigations and exposes the dynamic tool trace.
-- **Investigations** records completed runs and reopens their exact findings and plans.
-- **Review queue** tracks pending, in-review, resolved, and reopened findings with audit events.
-- **Customers** searches the active population and starts single-entity investigations.
-- **Transactions** searches and filters activity, highlights linked evidence, and pivots to customer review.
-- **Datasets** imports validated CSV data, reports coverage, and restores the deterministic demo dataset.
-- **Model intelligence** exposes the active model, holdout metrics, leading features, dataset provenance, and governance limitations.
-- **Audit trail** records investigation, review, dataset, policy, and system events.
-- **Policy settings** changes the backend risk bands, escalation thresholds, and minimum report confidence for subsequent analysis.
+An append-only session record of investigations, review decisions, dataset changes, policy updates, and system events.
 
-## Why it exists
+### Policy settings
 
-Traditional AML systems often create large alert volumes through static rules. Investigators then spend time dismissing false positives while sophisticated structuring, smurfing, layering, velocity, and rapid cash-out behavior can cross multiple rules or channels.
+![TraceLedger policy settings with configurable risk bands, escalation thresholds, and minimum report confidence](docs/screenshots/policy-settings.png)
+
+Authorized reviewers can calibrate medium/high risk bands, review and report thresholds, and minimum report confidence. Applied values affect subsequent backend investigations. Reset and apply actions are explicit, and the human-approval notice is permanent.
+
+---
+
+## Why TraceLedger exists
+
+Traditional AML systems often create large alert volumes through static rules. Investigators then spend time dismissing false positives while sophisticated structuring, smurfing, layering, velocity, and rapid cash-out behaviour can cross multiple rules or channels.
 
 TraceLedger addresses that problem with:
 
@@ -67,16 +140,38 @@ TraceLedger addresses that problem with:
 - evidence-linked `monitor`, `review`, or `report` recommendations;
 - a visible execution trace showing what the agent ran, skipped, and why.
 
-## Adaptive behavior
+The investigation agent does **not** require Gemini or another hosted LLM to function. Deterministic orchestration keeps detection reproducible, explainable, and available offline. Gemini is used only as an optional server-side writing layer in Report Studio; without a key, TraceLedger creates a deterministic local report draft. Gemini never controls detection, scoring, or escalation.
+
+---
+
+## Adaptive behaviour
 
 | Query | Plan chosen by TraceLedger |
 | --- | --- |
 | `Find structuring patterns in the last 30 days` | Filter by date, build structuring-only features, run the structuring detector, score, explain, recommend. Full EDA and unrelated velocity tools are skipped. |
-| `Which customers made 10+ transactions under ₹10,000?` | Apply amount filters and direct aggregation. No ML/anomaly detector is invoked. |
+| `Which customers made 10+ transactions under ₹10,000?` | Apply amount filters and direct aggregation. No ML or anomaly detector is invoked. |
 | `Is customer ID 4521 suspicious?` | Resolve the entity, analyse only that customer's history, and explain its current evidence. Full-population EDA is skipped. |
+| `Find smurfing patterns` | Filter, build structuring/cash features, run the smurfing detector, score, explain, recommend. |
+| `Find layering patterns in the last 30 days` | Filter, build velocity/flow features, run the layering detector, score, explain, recommend. |
+| `Flag high-risk customers` | Rank the population with the hybrid ensemble. |
 | `Analyse this dataset for suspicious activity` | Run selective EDA, broad AML feature engineering, and the hybrid anomaly ensemble. |
 
 Every API response contains `decisionSummary`, `parsedQuery`, `plan.steps`, `plan.skippedTools`, `metrics`, `findings`, top linked transactions, and model-governance safeguards.
+
+### Demo query results
+
+The deterministic dataset produces these reproducible outcomes:
+
+| Query | Intent | Tools / skipped | Expected result |
+| --- | --- | --- | --- |
+| `Find structuring patterns in the last 30 days` | `pattern_search` | 7 / 5 | CUS-4521 · structuring · high · 92 |
+| `Which customers made 10+ transactions under ₹10,000?` | `threshold_aggregation` | 6 / 6 | 19 customers via direct aggregation |
+| `Is customer ID 4521 suspicious?` | `customer_investigation` | 8 / 4 | CUS-4521 · structuring · high · 92 |
+| `Find smurfing patterns` | `pattern_search` | 6 / 6 | CUS-3108 · smurfing · high · 79 |
+| `Find layering patterns in the last 30 days` | `pattern_search` | 7 / 5 | CUS-8842 · layering · high · 83 plus other wire users |
+| `Analyse this dataset for suspicious activity` | `broad_analysis` | 8 / 4 | ~22 findings across structuring, smurfing, and layering |
+
+---
 
 ## Requirement coverage
 
@@ -90,30 +185,10 @@ Every API response contains `decisionSummary`, `parsedQuery`, `plan.steps`, `pla
 | Hybrid anomaly detection | Pattern rules, robust MAD-based statistics, deterministic aggregation, and the trained balanced random forest are invoked according to query intent. |
 | Risk classification | Evidence contributions are calibrated to 0–100 and classified with configurable low, medium, and high thresholds. |
 | Query-tied explanations | Each finding cites the original request, detected pattern, observed evidence, confidence, and feature contributions. |
-| Escalation recommendation | Configurable policy maps evidence to `monitor`, `review`, or `report`; human approval always remains mandatory. |
+| Escalation recommendation | Configurable policy maps evidence to `monitor`, `review`, or `report`; human approval remains mandatory. |
 | Judge-inspectable structured output | `decisionSummary`, parsed filters, selected/skipped tools, scope reduction, top transactions, findings, charts, metrics, safeguards, and the full tool trace are returned or displayed. |
 
-The investigation agent does not require Gemini or another hosted LLM to function. Deterministic orchestration keeps detection reproducible, explainable, and available offline. Gemini is used only as an optional server-side writing layer in Report Studio; without a key, TraceLedger creates a deterministic local report draft. Gemini never controls detection, scoring, or escalation.
-
-## Detection approach
-
-TraceLedger uses a hybrid approach. Targeted rules remain the best tool for explicit typology or threshold questions, while broad investigations can invoke a trained account-risk model alongside robust population statistics.
-
-1. **Rules** identify known AML typologies:
-   - structuring near a reporting threshold;
-   - distributed small deposits / smurfing;
-   - rapid in/out wire flow / layering;
-   - unusual transaction velocity;
-   - rapid cash-out after incoming funds.
-2. **Robust statistics** use median and median absolute deviation (MAD) to detect population-relative outliers without assuming a normal distribution.
-3. **Supervised ML** uses a balanced random forest trained on IBM AMLSim account labels. The selected model is exported as portable JSON and evaluated directly by the Node.js API.
-4. **Risk calibration** combines independent evidence contributions into a capped 0–100 score.
-5. **Explanation** preserves observed feature values, model probability, and reasons that contributed to the score.
-6. **Action policy** maps the evidence to `monitor`, `review`, or `report`, while retaining mandatory human approval.
-
-Model selection used validation PR-AUC to compare a class-weighted logistic baseline with a balanced random forest. The untouched 1,500-account test set produced 99.4% precision, 67.9% recall, 80.7% F1, 89.2% PR-AUC, and 95.1% ROC-AUC. These are synthetic-dataset results, not claims about production performance.
-
-To control domain shift, trained inference is gated to histories with at least 20 transactions and an 80% wire-transfer share. Incompatible mixed retail data remains with the rule/statistical layers instead of receiving a misleading model score.
+---
 
 ## Architecture
 
@@ -135,78 +210,335 @@ flowchart LR
     K --> L["UI + auditable plan trace"]
 ```
 
-The monorepo contains:
+---
+
+## How an investigation runs
 
 ```text
-apps/
-  api/       Express API, agent planner, tools, detectors, synthetic dataset
-  web/       React command center, CSV import, evidence export
-packages/
-  shared/    Shared TypeScript request/response contracts
-ml/          Reproducible feature engineering, training, model selection
-docs/        Architecture, dataset schema, demo, and contribution guidance
-docker/      Production container definitions
+Analyst Query (+ optional CSV & AmlPolicy)
+   │
+   ▼
+[1] Query Parser (parseQuery)
+   │  Extracts: intent, pattern, customerId, date range, amount bounds,
+   │            min transaction count, country, segment, transaction type
+   ▼
+[2] Dynamic Planner (buildExecutionPlan)
+   │  Selects required tools & logs reasons for every skipped tool
+   ▼
+[3] InvestigationAgent (Request-Local Context)
+   │  Runs selected tools in sequence, timing each step
+   ├──► threshold_aggregation  ──► Direct grouping & counts (skips EDA & ML)
+   ├──► customer_investigation ──► Single-customer lookup & behavioural scoring
+   ├──► pattern_search         ──► Filter first -> pattern-only features & detector
+   ├──► high_risk_ranking      ──► Filter -> all features -> hybrid ensemble
+   └──► broad_analysis         ──► Selective EDA -> all features -> hybrid ensemble
+   ▼
+[4] Calibration & Explanation (score_risk -> explain_findings -> recommend_action)
+   │  Produces 0–100 score, riskLevel, evidence, contributions, top transactions
+   ▼
+Structured JSON Response + Full Auditable Execution Trace
 ```
 
-## Dataset
+### 1. Natural-language query parser
 
-The repository uses two synthetic data sources. The **IBM AMLSim Example Dataset** trains the supervised model with 10,000 labelled accounts, 1,323,234 transfer transactions, and 1,719 suspicious alerts across `fan_in` and `cycle` patterns. The Kaggle slug is `anshankul/ibm-amlsim-example-dataset`, licensed under Apache 2.0.
+The parser normalizes the analyst's prompt into one of five intents:
 
-The live judge experience uses a deterministic TraceLedger retail-banking generator with:
+| Intent | Triggered when | Example query |
+| --- | --- | --- |
+| `customer_investigation` | A customer ID is detected | `Is customer ID 4521 suspicious?` |
+| `threshold_aggregation` | Count threshold (`10+ transactions`) or amount-filtered entity listing (`which/who customers`) | `Which customers made 10+ transactions under ₹10,000?` |
+| `pattern_search` | A specific AML typology keyword is named | `Find structuring patterns in the last 30 days` |
+| `high_risk_ranking` | Ranking / riskiest terms (`high-risk`, `riskiest`, `rank`) | `Flag high-risk customers` |
+| `broad_analysis` | General dataset review without narrower constraints | `Analyse this dataset for suspicious activity` |
 
-- 35 customers across retail and business segments;
-- normal card, ACH, and wire activity;
-- customer `CUS-4521`: repeated cash deposits close to ₹10,000;
-- customer `CUS-3108`: distributed small cash deposits across branches;
-- customer `CUS-8842`: fast inbound/outbound cross-border wire flows.
+It also extracts:
 
-Raw Kaggle files are intentionally gitignored. No real customer or financial data is included. See [Dataset schema](docs/DATASET.md), [model card](docs/MODEL_CARD.md), and the ready-to-import [demo CSV](data/demo-transactions.csv).
+- **AML pattern:** `structuring`, `smurfing`, `layering`, `rapid_cash_out`, `unusual_velocity`, or `general_anomaly`.
+- **Filters:** `customerId`, `lastDays` (converted to ISO `dateFrom`/`dateTo`), explicit `dateFrom`/`dateTo`, `minimumTransactions`, `amountBelow`, `amountAbove`, `transactionType`, `country`, and `segment`.
+- **Confidence and interpretation:** deterministic confidence score (`0.72` base + `0.04` per extracted signal, capped at `0.98`) and a plain-English summary of the interpreted scope.
 
-## Tech stack
+### 2. Dynamic execution planner
 
-- TypeScript with strict type checking
-- React 19 + Vite
-- Node.js + Express
-- Optional Gemini Interactions API for report drafting
-- jsPDF for reviewer PDF export
-- Python 3.11, pandas, and scikit-learn for offline training
-- Zod request validation
-- Vitest + Supertest
-- Docker + Nginx
-- GitHub Actions
+Instead of executing a fixed pipeline, the planner selects only the tools needed from a **12-tool registry**:
 
-The interface is a responsive light-theme forensic command center with bank-neutral branding, model-governance surfaces, clear risk states, a persistent navigation shell, query-aware visualizations, and explicit human-control messaging.
+| Tool | Purpose | When selected |
+| --- | --- | --- |
+| `load_dataset` | Loads request-local transactions and customers | Always first |
+| `filter_transactions` | Applies date, amount, type, country, and segment filters | Whenever applicable filters exist |
+| `lookup_customer` | Isolates one customer's profile and transactions | `customer_investigation` only |
+| `selective_eda` | Computes population volume, median, distributions, and data-quality counts | `broad_analysis` only |
+| `aggregate_threshold_activity` | Groups filtered transactions by customer and checks minimum count | `threshold_aggregation` only |
+| `engineer_structuring_features` | Computes threshold proximity, small cash counts, branch spread, and windows | Structuring/smurfing search, customer, ranking, and broad analysis |
+| `engineer_velocity_features` | Computes rolling 24h counts, 7d volume, deviation, flow-through, and rapid cash-out | Non-structuring search, customer, ranking, and broad analysis |
+| `detect_pattern` | Runs one targeted typology rule detector | `pattern_search` only |
+| `detect_general_anomalies` | Runs the hybrid ensemble (all rules + MAD stats + gated ML model) | Customer, ranking, and broad analysis |
+| `score_risk` | Calibrates candidate contributions into a 0–100 score | Always |
+| `explain_findings` | Builds evidence narratives, top transactions, and policy classifications | Always |
+| `recommend_action` | Summarizes `monitor` / `review` / `report` counts | Always last |
 
-## Local setup
+Every optional tool not included in `plan.steps` is recorded in `plan.skippedTools` with a query-specific reason so reviewers can audit what the agent chose *not* to run.
 
-Prerequisites: Node.js 20+ and npm 10+.
+---
+
+## Detection approach
+
+TraceLedger combines three complementary detection mechanisms.
+
+### 1. Deterministic pattern rules
+
+| Typology | Rule |
+| --- | --- |
+| **Structuring** | `>= 5` cash deposits in ₹8,000–₹9,999, scored by count, branch spread, and compressed time window. |
+| **Smurfing** | `>= 8` small cash deposits (₹500–₹2,999) across `>= 3` branches, scored by deposit count, branch spread, and peak daily velocity. |
+| **Layering** | `>= 2` inbound wires, `>= 2` outbound wires, `>= 3` counterparties, and `rapidFlowRatio >= 0.65`. |
+| **Rapid cash-out** | `>= ₹5,000` cash deposited, `rapidCashOutRatio >= 0.72` within 48 hours, and `activeSpanDays <= 14`. |
+| **Unusual velocity** | `rolling24HourCount >= 6` or `countRobustZ >= 3`. |
+
+### 2. Robust MAD statistics
+
+Transaction amounts in banking are skewed and heavy-tailed: a single extreme outlier inflates the mean and standard deviation, masking the very anomaly being hunted. TraceLedger therefore uses **median** and **Median Absolute Deviation (MAD)**:
+
+```text
+robustZ(x) = 0.6745 * (x - median) / MAD
+```
+
+If `MAD === 0`, the score safely resolves to `0` when `x === median`, or `±6` depending on sign. Robust z-scores are computed across the analysed population for transaction count, total volume, and median transaction size. The `general_anomaly` detector flags any customer whose largest absolute robust z-score is `>= 3`.
+
+### 3. Portable balanced random forest
+
+- Trained offline via `ml/train.py` on account-level aggregate features (sent/received counts, sums, means, standard deviations, maxima, unique counterparties, flow ratio, net flow, active steps).
+- `ml/train.py` compares a class-weighted logistic regression baseline against a balanced random forest using validation PR-AUC, selects an F1-optimal validation threshold, and exports the decision trees into portable JSON (`apps/api/src/ml/aml-account-risk-v1.json`).
+- Node.js evaluates the JSON trees directly at runtime — no Python runtime is needed when serving the API.
+- **Applicability gate:** to prevent domain-shift errors from applying a transfer-network model to ordinary mixed retail accounts, ML inference runs only when a customer has **at least 20 wire transfers (`wire_in` + `wire_out`)** making up **at least 80% of their transactions**.
+
+The hybrid ensemble evaluates all six rule/statistical detectors plus the gated ML model for each customer and selects the candidate with the highest total feature-contribution weight.
+
+### Behavioural features
+
+Transactions are grouped by `customerId` and sorted chronologically. For each customer TraceLedger computes:
+
+- **Activity and spread:** transaction count, total amount, median amount, unique active days, active span in days, unique branches, unique countries, and unique counterparties.
+- **Rolling windows:** peak transactions in any rolling 24-hour window (`rolling24HourCount`), peak volume in any rolling 7-day window (`rolling7DayAmount`), and peak single-day count (`maxDailyCount`).
+- **Cash and threshold signals:** cash deposits in the ₹8,000–₹9,999 band (`nearThresholdCount`), small cash deposits in ₹500–₹2,999 (`smallCashCount`), and total cash-deposit volume.
+- **Flow-through and rapid cash-out:** inbound (`cash_deposit`, `wire_in`) versus outbound (`cash_withdrawal`, `wire_out`, `ach`) totals, `rapidFlowRatio` (capped at 2), `rapidCashOutAmount` within 48 hours, `rapidCashOutRatio`, and `amountDeviationRatio` (`max / median`).
+
+---
+
+## Risk calibration and policy
+
+Each candidate's score is calibrated from its evidence contributions:
+
+```text
+riskScore = round(clamp(12 + sum(contributions), 0, 100))
+```
+
+The active `AmlPolicy` (configurable per request and validated with Zod so lower thresholds stay strictly below higher thresholds) maps scores and confidence to risk levels and actions:
+
+| Dimension | Default | Purpose |
+| --- | --- | --- |
+| `mediumRiskThreshold` | `35` | Score `>= 35` becomes `medium` risk |
+| `highRiskThreshold` | `70` | Score `>= 70` becomes `high` risk |
+| `reviewThreshold` | `60` | Score `>= 60` recommends `review` |
+| `reportThreshold` | `85` | Score `>= 85` (with confidence) recommends `report` |
+| `minimumReportConfidence` | `0.75` | Minimum confidence required for `report` |
+
+Scores below `reviewThreshold` receive `monitor`. Every finding includes the top five linked transactions by amount, per-feature contributions, window bounds, and a statement that analyst validation is required.
+
+---
+
+## Dataset and model
+
+TraceLedger uses two synthetic data sources.
+
+### Runtime demo dataset
+
+`createSampleDataset(now)` deterministically generates data with a fixed-seed linear congruential generator:
+
+- **35 customers** (`CUS-1001`–`CUS-1032` plus the embedded scenarios) across retail, business, and private segments;
+- **345 transactions** of normal card, ACH, and wire activity;
+- three embedded AML scenarios:
+  - `CUS-4521` (Jordan Hale): repeated cash deposits between ₹9,200 and ₹9,900 across 4 branches in 6 days — **structuring**.
+  - `CUS-3108` (Northline Traders): small cash deposits between ₹950 and ₹2,325 across 5 branches — **smurfing**.
+  - `CUS-8842` (Orion Import Services): alternating inbound/outbound wires across 6 counterparties and AE/SG jurisdictions — **layering**.
+
+A ready-to-import CSV is available at [`data/demo-transactions.csv`](data/demo-transactions.csv).
+
+### Training dataset and model metrics
+
+The supervised model is trained on the synthetic **IBM AMLSim Example Dataset** — 10,000 labelled accounts, 1,323,234 transfer transactions, and 1,719 suspicious alerts across `fan_in` and `cycle` patterns. Kaggle slug: `anshankul/ibm-amlsim-example-dataset` (Apache 2.0).
+
+| Metric | Value |
+| --- | --- |
+| Precision | 99.4% |
+| Recall | 67.9% |
+| F1 | 80.7% |
+| PR-AUC | 89.2% |
+| ROC-AUC | 95.1% |
+| Decision threshold | 0.815 |
+
+These are synthetic-dataset holdout results and do not establish production performance. Raw Kaggle files are intentionally gitignored; no real customer or financial data is included. See [Dataset schema](docs/DATASET.md) and the [model card](docs/MODEL_CARD.md).
+
+---
+
+## API
+
+Base URL: `http://localhost:4000`
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/health` | Service health status (`traceledger-api`). |
+| `GET` | `/api/examples` | Curated compliance example prompts. |
+| `GET` | `/api/dataset/summary` | Summary counts and known demo patterns. |
+| `GET` | `/api/dataset` | Full deterministic customer and transaction dataset. |
+| `GET` | `/api/model` | Active model card metadata and provenance. |
+| `POST` | `/api/investigations` | Runs the adaptive agent with optional `transactions`, `customers`, and `policy`. |
+| `POST` | `/api/reports` | Drafts an `executive_summary`, `case_narrative`, or `sar_review_brief`. |
+
+### Run an investigation
 
 ```bash
-npm install
-npm run dev
+curl -X POST http://localhost:4000/api/investigations \
+  -H "Content-Type: application/json" \
+  -d '{"query":"Is customer ID 4521 suspicious?"}'
 ```
 
-Open `http://localhost:5173`. The API runs on `http://localhost:4000`.
+Analyse supplied data by adding `transactions` and, optionally, `customers` to the JSON body. Collections are capped at **100,000 records**, and JSON payloads at **15 MB**.
 
-### Optional Gemini report drafting
+### Draft a report
 
-Copy `.env.example` to `.env`, then add a newly generated Google AI Studio key:
+```bash
+curl -X POST http://localhost:4000/api/reports \
+  -H "Content-Type: application/json" \
+  -d '{"investigation": <InvestigationResponse>, "template": "executive_summary"}'
+```
+
+### Safety and fallbacks
+
+- `x-powered-by` is disabled.
+- Strict Zod schemas validate requests and return structured `400` errors.
+- Unknown errors return a structured `500` response.
+- Gemini is optional; when `GEMINI_API_KEY` is missing, invalid, rate-limited, or unreachable, Report Studio falls back to the deterministic local template engine (`deterministic-v1`) and labels the draft source clearly.
+
+---
+
+## AI Report Studio
+
+1. Complete at least one investigation.
+2. Open **AI Report Studio** from the sidebar.
+3. Select the source investigation and choose an executive summary, case narrative, or SAR review brief.
+4. Generate the controlled draft and verify its source badge, evidence, limitations, and human-review notice.
+5. Tick **Evidence reviewed** and click **Download PDF** to export the reviewer copy.
+
+Report drafts are decision support only. They are not filed SARs and do not replace a qualified compliance professional.
+
+Optional Gemini configuration:
 
 ```dotenv
 GEMINI_API_KEY=your_new_key_here
 GEMINI_MODEL=gemini-3.6-flash
 ```
 
-The key is read only by the Express API and must never be prefixed with `VITE_` or committed to Git. If the key is absent, invalid, rate-limited, or unavailable, Report Studio automatically produces a local deterministic draft and identifies the fallback in the UI.
+The key is read only by the Express API and must never be prefixed with `VITE_` or committed to Git.
 
-Useful commands:
+---
+
+## Tech stack
+
+- TypeScript with strict type checking
+- React 19 + Vite 7
+- Node.js 22 + Express 5
+- Optional Google Gemini Interactions API for report drafting
+- jsPDF for reviewer PDF export
+- Python 3.11, pandas, and scikit-learn for offline training
+- Zod request validation
+- Vitest + Supertest + Testing Library
+- Docker + Nginx
+- GitHub Actions
+
+The interface is a responsive light-theme forensic command center with bank-neutral branding, model-governance surfaces, clear risk states, a persistent navigation shell, query-aware visualizations, and explicit human-control messaging.
+
+---
+
+## Monorepo layout
+
+```text
+TraceLedger/
+├── packages/
+│   └── shared/              # @traceledger/shared — TypeScript contracts & default policy
+├── apps/
+│   ├── api/                 # @traceledger/api — Express 5 server, agent engine, detectors, synthetic data
+│   │   └── src/
+│   │       ├── agent/       # query parser, planner, tool registry, engine
+│   │       ├── domain/      # features, robust statistics, detectors
+│   │       ├── ml/          # portable model runtime + exported JSON trees
+│   │       ├── data/        # deterministic synthetic dataset
+│   │       └── reports/     # Gemini / deterministic report generator
+│   └── web/                 # @traceledger/web — React 19 + Vite forensic workbench
+│       └── src/
+│           ├── components/  # UI primitives, plan graph, risk waterfall, timeline
+│           ├── features/    # command, investigations, review, entities, datasets, reports, governance
+│           └── styles/      # tokens, shell, views
+├── ml/
+│   ├── train.py             # offline trainer for the IBM AMLSim account-risk model
+│   └── requirements.txt
+├── data/
+│   └── demo-transactions.csv
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── DATASET.md
+│   ├── DEMO_SCRIPT.md
+│   ├── MODEL_CARD.md
+│   └── screenshots/
+├── docker/                  # API and web container definitions + Nginx config
+├── .github/workflows/       # CI pipeline
+├── package.json
+├── tsconfig.base.json
+└── vitest.config.ts
+```
+
+---
+
+## Local setup
+
+### Prerequisites
+
+- Node.js **20+** (CI and `engines` target Node **22**)
+- npm **10+**
+
+### Install and run
 
 ```bash
-npm test
-npm run typecheck
-npm run build
-npm run dev:api
-npm run dev:web
+npm install
+npm run dev
+```
+
+Open <http://localhost:5173>. The API runs on <http://localhost:4000>.
+
+### Environment
+
+Copy `.env.example` to `.env` when you want to configure the API:
+
+```dotenv
+PORT=4000
+NODE_ENV=development
+VITE_API_BASE_URL=
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=gemini-3.6-flash
+```
+
+`VITE_API_BASE_URL` is optional for local development and is consumed by the frontend at build time for remote API deployments.
+
+### Useful scripts
+
+```bash
+npm run dev         # API + web together
+npm run dev:api     # API only (tsx watch)
+npm run dev:web     # web only (Vite)
+npm test            # Vitest suite
+npm run test:watch  # watch mode
+npm run typecheck   # strict TypeScript across all workspaces
+npm run build       # shared -> api -> web production builds
+npm start           # run the built API
 ```
 
 ### Reproduce model training
@@ -221,48 +553,7 @@ python -m venv .venv
 
 On macOS/Linux, use `.venv/bin/python`. The command regenerates `apps/api/src/ml/aml-account-risk-v1.json` with a fixed seed, model-selection results, test metrics, feature importances, and portable decision trees.
 
-## Usage
-
-### Command center
-
-1. Open the dashboard.
-2. Try one of the example compliance questions.
-3. Inspect the parsed intent, invoked steps, and intentionally skipped tools.
-4. Select a suspicious entity to inspect its evidence and score contributions.
-5. Use **Import data** to analyse a CSV matching the documented schema.
-6. Use **Export evidence** to download the current findings as JSON.
-
-### AI Report Studio
-
-1. Complete at least one investigation.
-2. Open **AI Report Studio** from the sidebar.
-3. Select the source investigation and choose an executive summary, case narrative, or SAR review brief.
-4. Generate the controlled draft and verify its source badge, evidence, limitations, and human-review notice.
-5. Select **Download PDF** to export the reviewer copy.
-
-Report drafts are decision support only. They are not filed SARs and do not replace a qualified compliance professional.
-
-### API
-
-Use the built-in synthetic dataset:
-
-```bash
-curl -X POST http://localhost:4000/api/investigations \
-  -H "Content-Type: application/json" \
-  -d '{"query":"Is customer ID 4521 suspicious?"}'
-```
-
-Analyse supplied data by adding `transactions` and, optionally, `customers` to the JSON body. The API validates a maximum of 100,000 records per collection.
-
-Endpoints:
-
-- `GET /api/health`
-- `GET /api/examples`
-- `GET /api/dataset/summary`
-- `GET /api/dataset`
-- `GET /api/model`
-- `POST /api/investigations`
-- `POST /api/reports`
+---
 
 ## Docker
 
@@ -270,20 +561,74 @@ Endpoints:
 docker compose up --build
 ```
 
-Open `http://localhost:8080`. Nginx serves the web app and proxies `/api` to the API container.
+Open <http://localhost:8080>. Nginx serves the web app and proxies `/api` to the API container.
+
+---
 
 ## Testing
 
-The automated suite covers:
+### Automated suite
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
+
+Current workspace status:
+
+- **22 test files / 62 tests passing**
+- strict typecheck clean across `@traceledger/shared`, `@traceledger/api`, and `@traceledger/web`
+- production API bundle and Vite web build succeed
+
+The suite covers:
 
 - query parsing and entity/filter extraction;
 - plan adaptation and tool skipping;
 - pattern detectors and risk scoring;
+- robust statistics and feature engineering;
 - trained-model metadata and portable runtime inference;
-- end-to-end agent behavior;
-- API health, validation, and investigations.
+- synthetic dataset determinism and guards;
+- end-to-end agent behaviour;
+- API health, validation, and investigations;
+- frontend API client, CSV parser, formatters, UI primitives, visualization components, and workspace views.
 
-CI runs install, strict type checks, all tests, and the production build on every push and pull request.
+### Manual smoke tests
+
+| Step | Expected |
+| --- | --- |
+| Open the command center | 345 transactions and 35 customers load; readiness panel shows 12 tools |
+| Run `Find structuring patterns in the last 30 days` | CUS-4521 · structuring · high · 92; 7 tools, 5 skipped |
+| Run `Is customer ID 4521 suspicious?` | Single-entity path; 8 tools, 4 skipped; same finding |
+| Run `Find smurfing patterns` | CUS-3108 · smurfing · high · 79 |
+| Run `Find layering patterns in the last 30 days` | CUS-8842 · layering · high · 83 |
+| Run `Analyse this dataset for suspicious activity` | Selective EDA + hybrid ensemble; ~22 findings |
+| Open a finding | Plan graph, evidence timeline, score waterfall, top transactions, export/send-to-review |
+| Review queue | Status transitions and notes persist; audit trail records each change |
+| Datasets → Import CSV | `data/demo-transactions.csv` validates and activates |
+| Report Studio | Generate all three templates; PDF export requires the evidence checkbox |
+| Policy settings | Apply new thresholds, re-run, confirm risk/action changes; reset defaults |
+| Validation | `POST /api/investigations` with an invalid body returns `400` |
+
+### CI
+
+`.github/workflows/ci.yml` runs `npm ci`, `npm run typecheck`, `npm test`, and `npm run build` on Node 22 for pushes to `main` / `feature/**` and for pull requests.
+
+---
+
+## Deployment notes
+
+The repository is local-first and does not claim a hosted deployment. For a production-style setup:
+
+- build the API with `npm run build -w @traceledger/api` and serve `apps/api/dist/server.js`;
+- build the web app with `npm run build -w @traceledger/web` and serve `apps/web/dist`;
+- set `VITE_API_BASE_URL` at web build time to the API origin;
+- terminate TLS in front of both services;
+- add authentication, authorization, retention controls, monitoring, and data-lineage controls before handling real data.
+
+The included `docker compose` stack serves the web app on port `8080` and proxies `/api` to the API container.
+
+---
 
 ## Governance and limitations
 
@@ -291,27 +636,39 @@ CI runs install, strict type checks, all tests, and the production build on ever
 - Scores are advisory and must not autonomously file a SAR/STR.
 - Thresholds require institution-, product-, jurisdiction-, and segment-specific calibration.
 - A production deployment requires authentication, authorization, encryption, retention controls, monitoring, data-lineage controls, independent validation, and regulatory/legal review.
-- Holdout metrics measure this particular synthetic AMLSim dataset only and do not establish real-world performance.
+- Holdout metrics measure this synthetic AMLSim dataset only and do not establish real-world performance.
+- The ML model is gated to wire-heavy account histories; mixed retail accounts rely on the rule and statistical layers instead.
 
-See [Architecture and controls](docs/ARCHITECTURE.md) for the production-hardening path.
+See [Architecture and controls](docs/ARCHITECTURE.md) for the full rebuild specification.
+
+---
 
 ## Data sources
 
-- Model training: [IBM AMLSim Example Dataset on Kaggle](https://www.kaggle.com/datasets/anshankul/ibm-amlsim-example-dataset/data), Apache 2.0.
-- Live demo transactions and customer records: deterministic synthetic data generated locally in `apps/api/src/data/sample-data.ts`.
-- AML pattern definitions: implemented from the challenge brief's structuring, smurfing, and layering examples and commonly understood transaction-monitoring concepts.
+- **Model training:** [IBM AMLSim Example Dataset on Kaggle](https://www.kaggle.com/datasets/anshankul/ibm-amlsim-example-dataset/data), Apache 2.0.
+- **Runtime demo transactions and customer records:** deterministic synthetic data generated locally in `apps/api/src/data/sample-data.ts`.
+- **AML pattern definitions:** implemented from the challenge brief's structuring, smurfing, and layering examples and commonly understood transaction-monitoring concepts.
 - No personal information is bundled with the repository. Gemini is optional and receives only the selected investigation summary and top findings when explicitly invoked from Report Studio.
 
-## Contribution traceability
+---
 
-The Git history records each contributor's implementation work through independently authored commits.
+## Contributors and attribution
+
+This repository is a fork of the MIT-licensed TraceLedger / CipherSAR project.
+
+### Original project
 
 - **Devesh Singhal** — built the TypeScript workspace and shared contracts; implemented the adaptive AML API, query parser, planner, analytical tools, rule/statistical detectors, and deterministic demo data; developed the operational compliance workspaces and AI Report Studio; and completed production hardening, technical documentation, branding, and major interface-system work.
 - **Ankit Kumar** (`AnkitKumar61`) — trained and integrated the IBM AMLSim account-risk model; added model evaluation, portable inference, Model Intelligence, and governance documentation; expanded query-aware orchestration and AML feature engineering; improved policy, dataset, API-failure, currency, and investigation-confirmation flows; configured Render/Vercel deployment; and delivered responsive interface and Command Center refinements.
-- **Narayan** (`narayan8447`) — current maintainer of this fork: TraceLedger rebrand, repository maintenance, and local/CI setup.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [Contribution workflow](docs/CONTRIBUTIONS.md).
+### This fork
+
+- **Narayan** ([`narayan8447`](https://github.com/narayan8447)) — current maintainer: TraceLedger rebrand, repository maintenance, screenshots, documentation, and local/CI setup.
+
+The upstream repository is <https://github.com/deveshsinghal09/CipherSAR>. Full attribution is recorded in [NOTICE](NOTICE).
+
+---
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). The original copyright notice is retained, and this fork adds the maintainer's copyright for its changes.
