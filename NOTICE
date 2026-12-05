@@ -1,0 +1,26 @@
+TraceLedger
+===========
+
+Maintained by Narayan
+  GitHub: https://github.com/narayan8447
+  Email:  narayansinghns2005@gmail.com
+
+This repository is a fork of the MIT-licensed TraceLedger / CipherSAR
+project. The original work and its Git history were created by:
+
+  Devesh Singhal  — original author
+  Ankit Marik     — contributing author
+
+Upstream repository:
+  https://github.com/deveshsinghal09/CipherSAR
+
+Original copyright (c) 2026 Devesh Singhal.
+
+The MIT license and the original copyright notice are retained in the
+LICENSE file and must remain with all copies and substantial portions of
+this software. Modifications and maintenance in this fork are
+copyright (c) 2026 Narayan.
+
+This project is decision-support software for anti-money-laundering
+investigations. It does not file reports, close cases, or replace an
+authorized human reviewer.

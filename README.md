@@ -2,6 +2,8 @@
 
 > An adaptive, explainable AML investigation agent for financial institutions.
 
+> **Maintained by** [Narayan](https://github.com/narayan8447) ([@narayan8447](https://github.com/narayan8447)) — a fork of the MIT-licensed TraceLedger/CipherSAR project originally created by Devesh Singhal and Ankit Marik. See [NOTICE](NOTICE).
+
 TraceLedger turns a compliance analyst's natural-language question into a query-specific investigation plan. It selects only the tools needed for that request, detects suspicious activity with a hybrid rule/statistical ensemble, and returns defensible evidence, risk, confidence, and an escalation recommendation.
 
 The interface is presented as a bank-neutral internal Financial Crime Compliance workspace. TraceLedger is decision-support software: every escalation requires human review.
@@ -306,6 +308,7 @@ The Git history records each contributor's implementation work through independe
 
 - **Devesh Singhal** — built the TypeScript workspace and shared contracts; implemented the adaptive AML API, query parser, planner, analytical tools, rule/statistical detectors, and deterministic demo data; developed the operational compliance workspaces and AI Report Studio; and completed production hardening, technical documentation, branding, and major interface-system work.
 - **Ankit Kumar** (`AnkitKumar61`) — trained and integrated the IBM AMLSim account-risk model; added model evaluation, portable inference, Model Intelligence, and governance documentation; expanded query-aware orchestration and AML feature engineering; improved policy, dataset, API-failure, currency, and investigation-confirmation flows; configured Render/Vercel deployment; and delivered responsive interface and Command Center refinements.
+- **Narayan** (`narayan8447`) — current maintainer of this fork: TraceLedger rebrand, repository maintenance, and local/CI setup.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [Contribution workflow](docs/CONTRIBUTIONS.md).
 
