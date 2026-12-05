@@ -7,7 +7,7 @@ COPY packages/shared/package.json packages/shared/package.json
 RUN npm ci
 COPY apps/api apps/api
 COPY packages/shared packages/shared
-RUN npm run build -w @ciphersar/shared && npm run build -w @ciphersar/api
+RUN npm run build -w @traceledger/shared && npm run build -w @traceledger/api
 
 FROM node:22-alpine AS runtime
 ENV NODE_ENV=production

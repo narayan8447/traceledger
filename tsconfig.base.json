@@ -13,8 +13,7 @@
     "exactOptionalPropertyTypes": true,
     "baseUrl": ".",
     "paths": {
-      "@ciphersar/shared": ["packages/shared/src/index.ts"]
+      "@traceledger/shared": ["packages/shared/src/index.ts"]
     }
   }
 }
-

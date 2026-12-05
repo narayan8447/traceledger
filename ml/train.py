@@ -1,4 +1,4 @@
-"""Train CipherSAR's portable AML account-risk model on IBM AMLSim data."""
+"""Train TraceLedger's portable AML account-risk model on IBM AMLSim data."""
 
 from __future__ import annotations
 
@@ -236,7 +236,7 @@ def main() -> None:
         )
     artifact = {
         "schemaVersion": 1,
-        "modelId": "ciphersar-ibm-amlsim-random-forest-v1",
+        "modelId": "traceledger-ibm-amlsim-random-forest-v1",
         "modelType": "balanced random forest",
         "trainedAt": pd.Timestamp.now(tz="UTC").isoformat(),
         "dataset": {

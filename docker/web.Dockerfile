@@ -7,7 +7,7 @@ COPY packages/shared/package.json packages/shared/package.json
 RUN npm ci
 COPY apps/web apps/web
 COPY packages/shared packages/shared
-RUN npm run build -w @ciphersar/shared && npm run build -w @ciphersar/web
+RUN npm run build -w @traceledger/shared && npm run build -w @traceledger/web
 
 FROM nginx:1.27-alpine
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf

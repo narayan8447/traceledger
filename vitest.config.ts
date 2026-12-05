@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 export default defineConfig({
   resolve: {
     alias: {
-      "@ciphersar/shared": fileURLToPath(
+      "@traceledger/shared": fileURLToPath(
         new URL("./packages/shared/src/index.ts", import.meta.url),
       ),
     },
@@ -16,4 +16,3 @@ export default defineConfig({
     },
   },
 });
-

@@ -1,5 +1,5 @@
 {
-  "name": "@ciphersar/web",
+  "name": "@traceledger/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@ciphersar/shared": "*",
+    "@traceledger/shared": "*",
     "jspdf": "^4.2.1",
     "lucide-react": "^0.468.0",
     "react": "^19.1.0",

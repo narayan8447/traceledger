@@ -1,8 +1,8 @@
-# CipherSAR AML account-risk model card
+# TraceLedger AML account-risk model card
 
 ## Model
 
-- ID: `ciphersar-ibm-amlsim-random-forest-v1`
+- ID: `traceledger-ibm-amlsim-random-forest-v1` (artifact `modelId`: `ciphersar-ibm-amlsim-random-forest-v1` until re-trained with `ml/train.py`)
 - Type: balanced random forest
 - Role: advisory decision support
 - Runtime: portable JSON evaluated by the TypeScript API
@@ -24,7 +24,7 @@ Scale: 10,000 accounts, 1,323,234 transactions, and 1,719 labelled suspicious al
 
 ## Features
 
-Features are account aggregates available in both the training data and CipherSAR's runtime transaction contract:
+Features are account aggregates available in both the training data and TraceLedger's runtime transaction contract:
 
 - sent and received counts, sums, means, standard deviations, and maxima;
 - unique inbound, outbound, and combined counterparties;
@@ -52,7 +52,7 @@ These figures describe synthetic AMLSim performance only. They must not be prese
 
 ## Hybrid use
 
-CipherSAR invokes the model selectively:
+TraceLedger invokes the model selectively:
 
 - direct threshold queries use aggregation and skip ML;
 - targeted structuring/smurfing/layering queries use the requested explainable rule;

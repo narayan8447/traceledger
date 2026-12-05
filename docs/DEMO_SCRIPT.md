@@ -2,7 +2,7 @@
 
 ## 1. Frame the problem — 30 seconds
 
-"Static AML rules generate too many alerts and still miss multi-step behavior. CipherSAR lets an analyst ask a compliance question and creates the smallest defensible investigation plan for that query."
+"Static AML rules generate too many alerts and still miss multi-step behavior. TraceLedger lets an analyst ask a compliance question and creates the smallest defensible investigation plan for that query."
 
 ## 2. Targeted typology — 60 seconds
 
@@ -27,7 +27,7 @@ Run:
 Which customers made 10+ transactions under $10,000?
 ```
 
-Point out that CipherSAR uses direct aggregation and does not invoke ML when it is unnecessary.
+Point out that TraceLedger uses direct aggregation and does not invoke ML when it is unnecessary.
 
 ## 4. Single-customer investigation — 45 seconds
 
@@ -57,7 +57,7 @@ Show selective EDA, multiple typologies, trained-model evidence, risk distributi
 
 ## 7. Close — 15 seconds
 
-"CipherSAR reduces unnecessary computation and alert noise while giving investigators evidence they can inspect, challenge, and defend."
+"TraceLedger reduces unnecessary computation and alert noise while giving investigators evidence they can inspect, challenge, and defend."
 
 ## Judge questions
 
@@ -65,7 +65,7 @@ Show selective EDA, multiple typologies, trained-model evidence, risk distributi
 Yes. The query parser and planner choose tools and sequence per request. The returned plan trace proves which tools were run and skipped.
 
 **Did you train a model?**  
-Yes. The selected balanced random forest was trained on 10,000 labelled IBM AMLSim accounts and 1,323,234 transactions. On the untouched test set it achieved 99.4% precision, 67.9% recall, 89.2% PR-AUC, and 95.1% ROC-AUC. CipherSAR still skips ML for direct threshold questions and retains explainable rules for known typologies.
+Yes. The selected balanced random forest was trained on 10,000 labelled IBM AMLSim accounts and 1,323,234 transactions. On the untouched test set in `apps/api/src/ml/aml-account-risk-v1.json` it recorded 99.4% precision, 67.9% recall, 89.2% PR-AUC, and 95.1% ROC-AUC. TraceLedger still skips ML for direct threshold questions and retains explainable rules for known typologies.
 
 **Can this file reports automatically?**  
 No. Recommendations are advisory; an authorized human must review and approve escalation.

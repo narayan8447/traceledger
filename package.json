@@ -1,22 +1,22 @@
 {
-  "name": "ciphersar",
+  "name": "traceledger",
   "version": "0.1.0",
   "private": true,
-  "description": "Adaptive, explainable AML investigation agent for financial institutions.",
+  "description": "Adaptive, explainable AML investigation agent and compliance workbench.",
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "scripts": {
-    "dev": "concurrently -n api,web -c green,cyan \"npm run dev -w @ciphersar/api\" \"npm run dev -w @ciphersar/web\"",
-    "dev:api": "npm run dev -w @ciphersar/api",
-    "dev:web": "npm run dev -w @ciphersar/web",
-    "build": "npm run build -w @ciphersar/shared && npm run build -w @ciphersar/api && npm run build -w @ciphersar/web",
+    "dev": "concurrently -n api,web -c green,cyan \"npm run dev -w @traceledger/api\" \"npm run dev -w @traceledger/web\"",
+    "dev:api": "npm run dev -w @traceledger/api",
+    "dev:web": "npm run dev -w @traceledger/web",
+    "build": "npm run build -w @traceledger/shared && npm run build -w @traceledger/api && npm run build -w @traceledger/web",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "npm run typecheck -w @ciphersar/shared && npm run typecheck -w @ciphersar/api && npm run typecheck -w @ciphersar/web",
+    "typecheck": "npm run typecheck -w @traceledger/shared && npm run typecheck -w @traceledger/api && npm run typecheck -w @traceledger/web",
     "lint": "npm run typecheck",
-    "start": "npm run start -w @ciphersar/api"
+    "start": "npm run start -w @traceledger/api"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

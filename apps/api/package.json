@@ -1,5 +1,5 @@
 {
-  "name": "@ciphersar/api",
+  "name": "@traceledger/api",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     "start": "node dist/server.js"
   },
   "dependencies": {
-    "@ciphersar/shared": "*",
+    "@traceledger/shared": "*",
     "cors": "^2.8.5",
     "dotenv": "^17.4.2",
     "express": "^5.1.0",

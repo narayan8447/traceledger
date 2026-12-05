@@ -1,6 +1,6 @@
 # Dataset contract
 
-CipherSAR ships with deterministic synthetic data and also accepts caller-supplied JSON or transaction CSV files.
+TraceLedger ships with deterministic synthetic data and also accepts caller-supplied JSON or transaction CSV files.
 
 ## Transaction fields
 
