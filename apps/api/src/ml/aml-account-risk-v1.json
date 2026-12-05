@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "modelId": "ciphersar-ibm-amlsim-random-forest-v1",
+  "modelId": "traceledger-ibm-amlsim-random-forest-v1",
   "modelType": "balanced random forest",
   "trainedAt": "2026-07-25T12:14:07.968396+00:00",
   "dataset": {
