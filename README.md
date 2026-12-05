@@ -652,23 +652,6 @@ See [Architecture and controls](docs/ARCHITECTURE.md) for the full rebuild speci
 
 ---
 
-## Contributors and attribution
-
-This repository is a fork of the MIT-licensed TraceLedger / CipherSAR project.
-
-### Original project
-
-- **Devesh Singhal** — built the TypeScript workspace and shared contracts; implemented the adaptive AML API, query parser, planner, analytical tools, rule/statistical detectors, and deterministic demo data; developed the operational compliance workspaces and AI Report Studio; and completed production hardening, technical documentation, branding, and major interface-system work.
-- **Ankit Kumar** (`AnkitKumar61`) — trained and integrated the IBM AMLSim account-risk model; added model evaluation, portable inference, Model Intelligence, and governance documentation; expanded query-aware orchestration and AML feature engineering; improved policy, dataset, API-failure, currency, and investigation-confirmation flows; configured Render/Vercel deployment; and delivered responsive interface and Command Center refinements.
-
-### This fork
-
-- **Narayan** ([`narayan8447`](https://github.com/narayan8447)) — current maintainer: TraceLedger rebrand, repository maintenance, screenshots, documentation, and local/CI setup.
-
-The upstream repository is <https://github.com/deveshsinghal09/CipherSAR>. Full attribution is recorded in [NOTICE](NOTICE).
-
----
-
 ## License
 
 MIT — see [LICENSE](LICENSE). The original copyright notice is retained, and this fork adds the maintainer's copyright for its changes.
